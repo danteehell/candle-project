@@ -1,0 +1,83 @@
+using CandleAssistant.Core.Services;
+using CandleAssistant.Infrastructure.Persistence;
+
+static void PrintHelp()
+{
+    Console.WriteLine("CandleAssistant CLI");
+    Console.WriteLine();
+    Console.WriteLine("Команды:");
+    Console.WriteLine("  --help                 Показать справку");
+    Console.WriteLine("  check <state.json>     Проверить текущую рецептуру из файла состояния");
+    Console.WriteLine("  calculate <state.json> Показать массу и доли восков");
+    Console.WriteLine("  init <state.json>      Создать файл с пустым состоянием приложения");
+    Console.WriteLine();
+    Console.WriteLine("Пример:");
+    Console.WriteLine("  dotnet run --project src/CandleAssistant.CLI -- check candle-state.json");
+}
+
+if (args.Length == 0 || args[0] is "--help" or "-h" or "help")
+{
+    PrintHelp();
+    return;
+}
+
+var storage = new JsonStateStorage();
+var calculator = new WaxMixtureCalculator();
+var checker = new WaxCompatibilityChecker();
+var safetyAnalyzer = new SafetyAnalyzer();
+
+try
+{
+    switch (args[0].ToLowerInvariant())
+    {
+        case "init" when args.Length >= 2:
+        {
+            await storage.SaveAsync(args[1], new CandleAssistant.Core.Models.ApplicationState());
+            Console.WriteLine($"Создан файл состояния: {Path.GetFullPath(args[1])}");
+            break;
+        }
+        case "calculate" when args.Length >= 2:
+        {
+            var state = await storage.LoadAsync(args[1]);
+            var summary = calculator.Calculate(state.CurrentRecipe.WaxComponents);
+            Console.WriteLine($"Рецепт: {state.CurrentRecipe.Name}");
+            Console.WriteLine($"Общая масса воска: {summary.TotalMassGrams:0.##} г");
+            Console.WriteLine($"Приблизительный цвет: {summary.ApproximateColorHex}");
+            foreach (var share in summary.Shares)
+                Console.WriteLine($"  {share.Type}: {share.MassGrams:0.##} г ({share.Percentage:0.##}%)");
+            break;
+        }
+        case "check" when args.Length >= 2:
+        {
+            var state = await storage.LoadAsync(args[1]);
+            var recipe = state.CurrentRecipe;
+            var compatibility = checker.Check(recipe);
+            Console.WriteLine($"Рецепт: {recipe.Name}");
+            Console.WriteLine($"Совместимость: {compatibility.Summary}");
+            foreach (var finding in compatibility.Findings)
+            {
+                Console.WriteLine($"\n[{finding.Status}] {finding.Title}");
+                Console.WriteLine(finding.Message);
+                if (!string.IsNullOrWhiteSpace(finding.SourceUrl))
+                    Console.WriteLine($"Источник: {finding.SourceUrl}");
+            }
+
+            var warnings = safetyAnalyzer.Analyze(recipe);
+            Console.WriteLine("\nПредупреждения безопасности:");
+            if (warnings.Count == 0)
+                Console.WriteLine("  Нет предупреждений по заполненным полям. Это не подтверждает безопасность готовой свечи.");
+            foreach (var warning in warnings)
+                Console.WriteLine($"  {(warning.IsCritical ? "[ВНИМАНИЕ]" : "[ИНФО]")} {warning.Title}: {warning.Message}");
+            break;
+        }
+        default:
+            PrintHelp();
+            Environment.ExitCode = 2;
+            break;
+    }
+}
+catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
+{
+    Console.Error.WriteLine($"Ошибка: {ex.Message}");
+    Environment.ExitCode = 1;
+}

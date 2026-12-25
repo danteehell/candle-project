@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>CandleAssistant.WPF</AssemblyName>
+    <RootNamespace>CandleAssistant.WPF</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CandleAssistant.Core\CandleAssistant.Core.csproj" />
+    <ProjectReference Include="..\CandleAssistant.Infrastructure\CandleAssistant.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

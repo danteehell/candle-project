@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CandleAssistant.Core</AssemblyName>
+    <RootNamespace>CandleAssistant.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,68 @@
+{
+  "SchemaVersion": 1,
+  "CurrentRecipe": {
+    "Id": "b3d5fb7a-33db-4a80-b8b5-280a6f6b1101",
+    "Name": "Демонстрационная соево-пчелиная свеча",
+    "CreatedAt": "2026-12-15T12:00:00",
+    "WaxComponents": [
+      {
+        "Type": "Soy",
+        "MassGrams": 180
+      },
+      {
+        "Type": "Beeswax",
+        "MassGrams": 20
+      }
+    ],
+    "Wick": {
+      "Type": "Cotton",
+      "WoodSpecies": "Beech",
+      "HolderType": "MetalSustainer",
+      "Size": "Не выбран",
+      "Count": 1,
+      "HasAdhesiveSticker": true
+    },
+    "Container": {
+      "Type": "Glass",
+      "PurchaseNotes": ""
+    },
+    "AromaticAdditives": {
+      "CandleFragranceAdded": false,
+      "AromaOilAdded": false,
+      "TotalMassGrams": null
+    },
+    "Decorations": [
+      {
+        "Type": "DriedFlowers",
+        "IsSelected": false
+      },
+      {
+        "Type": "Cinnamon",
+        "IsSelected": false
+      },
+      {
+        "Type": "DriedCitrus",
+        "IsSelected": false
+      },
+      {
+        "Type": "CoffeeBeans",
+        "IsSelected": false
+      },
+      {
+        "Type": "WaxDecor",
+        "IsSelected": false
+      },
+      {
+        "Type": "Other",
+        "IsSelected": false
+      }
+    ],
+    "Notes": "Пример для демонстрации расчёта; безопасность рецептуры не подтверждена."
+  },
+  "SavedRecipes": [],
+  "Settings": {
+    "Theme": "Светлая",
+    "UserMode": "Начинающий",
+    "ShowContextHints": true
+  }
+}

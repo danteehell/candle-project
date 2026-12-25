@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>CandleAssistant.CLI</AssemblyName>
+    <RootNamespace>CandleAssistant.CLI</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CandleAssistant.Core\CandleAssistant.Core.csproj" />
+    <ProjectReference Include="..\CandleAssistant.Infrastructure\CandleAssistant.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

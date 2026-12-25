@@ -1,0 +1,433 @@
+<Page x:Class="CandleAssistant.WPF.Views.RecipeDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F5F1EB">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#FFFEFC"
+                Padding="22,14"
+                BorderBrush="#E8DED3"
+                BorderThickness="0,0,0,1">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Мои рецепты"
+                               FontSize="11"
+                               Foreground="#A8754F"/>
+
+                    <TextBlock Text="{Binding Name}"
+                               FontSize="23"
+                               FontWeight="Bold"
+                               Margin="0,3,0,0"/>
+
+                    <TextBlock Text="{Binding CreatedAtText}"
+                               FontSize="11"
+                               Foreground="#817568"
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="К рецептам"
+                        Click="BackButton_Click"
+                        VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <Grid Margin="22,18,22,20">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.85*"/>
+                    <ColumnDefinition Width="1.35*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Визуализация -->
+
+                <Border Grid.Column="0"
+                        Background="#FFFEFC"
+                        CornerRadius="18"
+                        Padding="18"
+                        Margin="0,0,12,12"
+                        BorderBrush="#E8DED3"
+                        BorderThickness="1">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Внешний вид свечи"
+                                   FontSize="17"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="Предварительная визуализация"
+                                   FontSize="11"
+                                   Foreground="#817568"
+                                   Margin="0,4,0,14"/>
+
+                        <Border Height="350"
+                                Background="#F7F2EC"
+                                CornerRadius="15"
+                                Padding="15">
+
+                            <Grid>
+
+                                <Ellipse Width="220"
+                                         Height="28"
+                                         Fill="#1C57412F"
+                                         VerticalAlignment="Bottom"
+                                         Margin="0,0,0,20"/>
+
+                                <Border Width="205"
+                                        Height="285"
+                                        CornerRadius="27,27,20,20"
+                                        Background="#35A0B2BE"
+                                        BorderBrush="#9AAEB9"
+                                        BorderThickness="3"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+
+                                    <Grid Margin="12,8,12,12">
+
+                                        <Border Height="145"
+                                                VerticalAlignment="Bottom"
+                                                Background="{Binding WaxBrush}"
+                                                CornerRadius="4,4,12,12"/>
+
+                                        <Ellipse Height="18"
+                                                 VerticalAlignment="Bottom"
+                                                 Margin="0,0,0,136"
+                                                 Fill="{Binding WaxBrush}"/>
+
+                                        <StackPanel VerticalAlignment="Top"
+                                                    HorizontalAlignment="Center"
+                                                    Margin="0,15,0,0">
+
+                                            <Ellipse Width="40"
+                                                     Height="55"
+                                                     Fill="#55F0B36B"
+                                                     Effect="{x:Null}"/>
+
+                                            <Path Data="M 12,31 C 2,23 7,10 16,1 C 25,12 29,24 17,32 Z"
+                                                  Width="23"
+                                                  Height="37"
+                                                  Fill="#E9A04B"
+                                                  Stretch="Fill"
+                                                  Margin="0,-50,0,0"/>
+
+                                            <Path Data="M 10,23 C 7,18 12,10 16,7 C 19,13 20,19 15,24 Z"
+                                                  Width="10"
+                                                  Height="21"
+                                                  Fill="#FFF3D6"
+                                                  Margin="0,-27,0,0"/>
+
+                                            <Border Width="{Binding WickWidth}"
+                                                    Height="65"
+                                                    Background="{Binding WickBrush}"
+                                                    BorderBrush="#805C40"
+                                                    BorderThickness="0.6"
+                                                    CornerRadius="2"/>
+                                        </StackPanel>
+
+                                        <Border Width="12"
+                                                HorizontalAlignment="Left"
+                                                Margin="5,10,0,10"
+                                                CornerRadius="8"
+                                                IsHitTestVisible="False">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0"
+                                                                     EndPoint="1,0">
+                                                    <GradientStop Color="#CCFFFFFF"
+                                                                  Offset="0"/>
+                                                    <GradientStop Color="#00FFFFFF"
+                                                                  Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+
+                                        <Border Width="5"
+                                                HorizontalAlignment="Right"
+                                                Margin="0,15,5,15"
+                                                Background="#55FFFFFF"
+                                                CornerRadius="5"
+                                                IsHitTestVisible="False"/>
+
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="{Binding TotalWaxMass}"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="#79553B"
+                                   Margin="0,14,0,2"/>
+
+                        <TextBlock Text="{Binding WaxCompositionText}"
+                                   FontSize="12"
+                                   Foreground="#817568"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock Text="{Binding WickCountText}"
+                                   FontSize="12"
+                                   Margin="0,10,0,0"/>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- Подробности -->
+
+                <StackPanel Grid.Column="1">
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Восковая смесь"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,10"/>
+
+                            <ItemsControl ItemsSource="{Binding WaxItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#F7F2EC"
+                                                CornerRadius="9"
+                                                Padding="10"
+                                                Margin="0,3">
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}"
+                                                               FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding PercentageText}"
+                                                               FontSize="11"
+                                                               Foreground="#817568"/>
+                                                </StackPanel>
+
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding MassText}"
+                                                           VerticalAlignment="Center"
+                                                           FontWeight="SemiBold"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Фитиль"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,8"/>
+
+                            <TextBlock Text="{Binding WickSummary}"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Text="{Binding WickSizeText}"
+                                       Margin="0,5,0,0"/>
+
+                            <TextBlock Text="{Binding WickCountText}"
+                                       Margin="0,5,0,0"/>
+
+                            <TextBlock Text="{Binding WickHolderText}"
+                                       Foreground="#817568"
+                                       TextWrapping="Wrap"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Ёмкость"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,8"/>
+
+                            <TextBlock Text="{Binding ContainerName}"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Text="{Binding ContainerGuidance}"
+                                       TextWrapping="Wrap"
+                                       Foreground="#817568"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Ароматические добавки"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,8"/>
+
+                            <TextBlock Text="{Binding AromaticAdditivesText}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Декорации"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,8"/>
+
+                            <TextBlock Text="{Binding DecorationsText}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Совместимость"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,9"/>
+
+                            <Border Background="#F6EEE2"
+                                    CornerRadius="9"
+                                    Padding="11">
+
+                                <TextBlock Text="{Binding CompatibilitySummary}"
+                                           FontWeight="SemiBold"
+                                           Foreground="#755735"
+                                           TextWrapping="Wrap"/>
+                            </Border>
+
+                            <TextBlock Text="{Binding CompatibilityDetails}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,10,0,0"
+                                       FontSize="11"/>
+
+                            <TextBlock Text="{Binding CompatibilitySourceUrl}"
+                                       Foreground="#A8754F"
+                                       TextWrapping="Wrap"
+                                       Margin="0,7,0,0"
+                                       FontSize="10"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFEFC"
+                            CornerRadius="16"
+                            Padding="17"
+                            Margin="0,0,0,10"
+                            BorderBrush="#E8DED3"
+                            BorderThickness="1">
+
+                        <StackPanel>
+                            <TextBlock Text="Безопасность"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,9"/>
+
+                            <TextBlock Text="{Binding SafetySummary}"
+                                       TextWrapping="Wrap"
+                                       Foreground="#817568"
+                                       Margin="0,0,0,7"/>
+
+                            <ItemsControl ItemsSource="{Binding SafetyWarnings}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#F9ECE8"
+                                                CornerRadius="9"
+                                                Padding="10"
+                                                Margin="0,3">
+
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}"
+                                                           FontWeight="Bold"
+                                                           Foreground="#914E43"/>
+
+                                                <TextBlock Text="{Binding Message}"
+                                                           TextWrapping="Wrap"
+                                                           FontSize="11"
+                                                           Margin="0,4,0,0"
+                                                           Foreground="#795D57"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2"
+                Background="#FFFEFC"
+                BorderBrush="#E8DED3"
+                BorderThickness="0,1,0,0"
+                Padding="18,10">
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="Назад к рецептам"
+                        Click="BackButton_Click"
+                        Background="#EFE8DF"/>
+
+                <Button Content="Редактировать"
+                        Click="EditButton_Click"
+                        Background="#A8754F"
+                        Foreground="White"
+                        MinWidth="125"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Page>
